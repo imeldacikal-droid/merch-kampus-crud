@@ -22,6 +22,15 @@ class Product extends Model
      * Batas stok yang dianggap menipis.
      */
     public const LOW_STOCK = 5;
+    protected $fillable = [
+        'name',
+        'slug',
+        'category',
+        'price',
+        'stock',
+        'description',
+        'is_featured',
+    ];
 
     // CATATAN KELAS: $fillable sengaja belum diisi.
     // Pada bagian Create, mahasiswa akan menemui MassAssignmentException

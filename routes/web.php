@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\CatatAktivitas;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,10 +33,13 @@ Route::post('/logout', [LoginController::class, 'destroy'])->name('logout')->mid
 | Panel admin (wajib login)
 |--------------------------------------------------------------------------
 */
-Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', CatatAktivitas::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // Saat ini hanya Read. Pada praktikum CRUD, baris di bawah diganti dengan:
     // Route::resource('products', AdminProductController::class)->except('show');
-    Route::get('/products', [AdminProductController::class, 'index'])->name('products.index');
+Route::resource('products', AdminProductController::class)->except(['show', 'destroy']);
+Route::delete('/products/{product}', [AdminProductController::class, 'destroy'])
+    ->name('products.destroy')
+    ->middleware('admin');
 });
