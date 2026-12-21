@@ -3,11 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use Illuminate\Support\Facades\Http;
 
 class HomeController extends Controller
 {
     /**
-     * Landing page: produk unggulan dan daftar kategori.
+     * Landing page: produk unggulan, daftar kategori, dan cuaca Jakarta.
      */
     public function index()
     {
@@ -17,10 +18,19 @@ class HomeController extends Controller
             ->groupBy('category')
             ->pluck('total', 'category');
 
+        $res = Http::timeout(5)->get('https://api.open-meteo.com/v1/forecast', [
+            'latitude'  => -6.21,
+            'longitude' => 106.85,
+            'current'   => 'temperature_2m,wind_speed_10m',
+        ]);
+
+        $suhu = $res->successful() ? $res->json('current.temperature_2m') : null;
+
         return view('home', [
             'featured' => $featured,
             'counts' => $counts,
             'totalProducts' => Product::count(),
+            'suhu' => $suhu,
         ]);
     }
 }

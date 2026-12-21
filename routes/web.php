@@ -7,12 +7,15 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\CatatAktivitas;
+use App\Http\Controllers\PesananController;
 
 /*
 |--------------------------------------------------------------------------
 | Halaman publik
 |--------------------------------------------------------------------------
 */
+Route::get('/pesan', [PesananController::class, 'create']);
+Route::get('/pesan/kota/{id}', [PesananController::class, 'kota']);
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/products', [ShopController::class, 'index'])->name('shop.index');
 // {product:slug} = route model binding memakai kolom slug, bukan id.
